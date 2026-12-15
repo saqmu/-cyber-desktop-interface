@@ -6,7 +6,7 @@
     <title>NEURO-DECK // OS</title>
     <link rel="stylesheet" href="style.css">
     
-    <!-- MediaPipe Bibliotecas Essenciais -->
+    <!-- MediaPipe Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
@@ -14,26 +14,16 @@
 </head>
 <body>
 
-    <!-- Efeitos Visuais Cyberpunk -->
+    <!-- Cyberpunk CRT & Scanlines Effects -->
     <div class="crt-overlay"></div>
     <div class="scanline"></div>
 
-    <!-- Tela de Boot Inicial -->
-    <div id="boot-screen" class="boot-container">
-        <div class="boot-text">
-            <p>INITIALIZING NEURAL INTERFACE...</p>
-            <p>BYPASSING ICE PROTOCOLS...</p>
-            <p>SYNCING OPTICAL SENSORS (WEBCAM)...</p>
-            <p class="blink">STATUS: READY</p>
-        </div>
-    </div>
-
-    <!-- Área de Trabalho Principal -->
-    <main id="desktop" class="desktop hidden">
-        <!-- Vídeo da webcam visível e espelhado ao fundo -->
-        <video class="input_video" autoplay playsinline></video>
+    <!-- Main Desktop Interface -->
+    <main id="desktop" class="desktop">
+        <!-- Webcam video feed (hidden, used for AI processing) -->
+        <video class="input_video" autoplay playsinline style="display:none;"></video>
         
-        <!-- Canvas onde as "luvas cyberpunk" serão desenhadas em cima de você -->
+        <!-- Canvas where the cyber gloves and camera background will render -->
         <canvas id="output_canvas"></canvas>
     </main>
 
