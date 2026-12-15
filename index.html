@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-    <!-- Efeito de Scanlines e CRT da Tela Cyberpunk -->
+    <!-- Efeitos Visuais Cyberpunk -->
     <div class="crt-overlay"></div>
     <div class="scanline"></div>
 
@@ -28,19 +28,13 @@
         </div>
     </div>
 
-    <!-- Area de Trabalho Principal -->
+    <!-- Área de Trabalho Principal -->
     <main id="desktop" class="desktop hidden">
-        <!-- Vídeo da webcam oculto (usado apenas para o processamento da IA) -->
-        <video class="input_video" style="display:none;"></video>
+        <!-- Vídeo da webcam visível e espelhado ao fundo -->
+        <video class="input_video" autoplay playsinline></video>
         
-        <!-- Canvas onde as "luvas cyberpunk" e os rastros serão desenhados -->
+        <!-- Canvas onde as "luvas cyberpunk" serão desenhadas em cima de você -->
         <canvas id="output_canvas"></canvas>
-
-        <!-- Elemento visual do Cursor da Mão (Luva Cibernética) -->
-        <div id="cyber-cursor" class="cyber-cursor">
-            <div class="cursor-ring"></div>
-            <div class="cursor-core"></div>
-        </div>
     </main>
 
     <script src="app.js"></script>
