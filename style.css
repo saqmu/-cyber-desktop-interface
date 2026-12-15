@@ -51,5 +51,4 @@ body, html {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* Sem scaleX(-1) para manter a correspondência direta real (direita com direita) */
 }
