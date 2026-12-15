@@ -5,26 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEURO-DECK // OS</title>
     <link rel="stylesheet" href="style.css">
-    
-    <!-- MediaPipe Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
 </head>
 <body>
-
-    <!-- Cyberpunk CRT & Scanlines Effects -->
-    <div class="crt-overlay"></div>
-    <div class="scanline"></div>
-
-    <!-- Main Desktop Interface -->
     <main id="desktop" class="desktop">
         <video class="input_video" autoplay playsinline style="display:none;"></video>
         <canvas id="output_canvas"></canvas>
     </main>
-
-    <!-- Script Principal (Orquestrador) -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
