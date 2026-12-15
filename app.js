@@ -13,22 +13,26 @@ function onResults(results) {
     canvasCtx.save();
     canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
 
-    // Desenha o vídeo da câmera espelhado
+    // Renderiza o vídeo em resolução limpa
     if (results.image) {
         canvasCtx.drawImage(results.image, 0, 0, canvasElement.width, canvasElement.height);
     }
 
-    // Desenha as luvas cibernéticas por cima
+    // Desenha as luvas cibernéticas com alta precisão
     if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
         for (const landmarks of results.multiHandLandmarks) {
+            
+            // Conexões da luva (Ciano Neon nítido)
             drawConnectors(canvasCtx, landmarks, HAND_CONNECTIONS, {
                 color: '#00ffcc', 
                 lineWidth: 3
             });
+            
+            // Nós dos dedos (Rosa Magenta de alta precisão)
             drawLandmarks(canvasCtx, landmarks, {
                 color: '#ff0055', 
                 lineWidth: 1, 
-                radius: 4
+                radius: 5
             });
         }
     }
@@ -42,22 +46,22 @@ const hands = new Hands({
 
 hands.setOptions({
     maxNumHands: 2,
-    modelComplexity: 0, // Mantém leve para rodar liso
-    minDetectionConfidence: 0.5,
-    minTrackingConfidence: 0.5
+    modelComplexity: 1, // Nível 1: Máxima precisão de rastreamento dos dedos
+    minDetectionConfidence: 0.7, // Maior rigidez para evitar falsos positivos
+    minTrackingConfidence: 0.7
 });
 
 hands.onResults(onResults);
 
-// Controle de frames otimizado para eliminar a lentidão
+// Resolução em HD para imagem limpa e nítida
 const camera = new Camera(videoElement, {
     onFrame: async () => {
         await hands.send({ image: videoElement });
     },
-    width: 640,
-    height: 360
+    width: 1280,
+    height: 720
 });
 
 camera.start().catch(err => {
-    console.error("Erro ao iniciar a câmera:", err);
+    console.error("Erro ao inicializar os sensores ópticos em HD:", err);
 });
