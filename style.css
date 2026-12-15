@@ -1,68 +1,57 @@
-const videoElement = document.querySelector('.input_video');
-const canvasElement = document.getElementById('output_canvas');
-const canvasCtx = canvasElement.getContext('2d');
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
-function resizeCanvas() {
-    canvasElement.width = window.innerWidth;
-    canvasElement.height = window.innerHeight;
-}
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
-function onResults(results) {
-    canvasCtx.save();
-    canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
-
-    // 1. Desenha o vídeo da webcam diretamente no canvas (com o filtro cyberpunk integrado)
-    if (results.image) {
-        canvasCtx.drawImage(results.image, 0, 0, canvasElement.width, canvasElement.height);
-    }
-
-    // 2. Se houver mãos detectadas, desenha as "luvas" cibernéticas por cima
-    if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
-        for (const landmarks of results.multiHandLandmarks) {
-            
-            // Conexões da mão (Esqueleto em Ciano Neon)
-            drawConnectors(canvasCtx, landmarks, HAND_CONNECTIONS, {
-                color: '#00ffcc', 
-                lineWidth: 3
-            });
-            
-            // Juntas dos dedos (Nós em Rosa Magenta Cyberpunk)
-            drawLandmarks(canvasCtx, landmarks, {
-                color: '#ff0055', 
-                lineWidth: 1, 
-                radius: 4
-            });
-        }
-    }
-
-    canvasCtx.restore();
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-// Configuração do MediaPipe Hands
-const hands = new Hands({
-    locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
-});
+body, html {
+    width: 100vw;
+    height: 100vh;
+    background-color: #030507;
+    overflow: hidden;
+    font-family: 'Share Tech Mono', monospace;
+}
 
-hands.setOptions({
-    maxNumHands: 2,
-    modelComplexity: 1,
-    minDetectionConfidence: 0.7,
-    minTrackingConfidence: 0.7
-});
+/* CRT / Scanlines Overlay */
+.crt-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 999;
+    pointer-events: none;
+}
 
-hands.onResults(onResults);
+.scanline {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(0, 255, 204, 0.05));
+    pointer-events: none;
+    animation: scan 6s linear infinite;
+    z-index: 1000;
+}
 
-// Inicialização da Câmera via Utils do MediaPipe
-const camera = new Camera(videoElement, {
-    onFrame: async () => {
-        await hands.send({ image: videoElement });
-    },
-    width: 1280,
-    height: 720
-});
+@keyframes scan {
+    0% { transform: translateY(-100px); }
+    100% { transform: translateY(calc(100vh + 100px)); }
+}
 
-camera.start().catch(err => {
-    console.error("Erro ao iniciar os sensores ópticos (Webcam):", err);
-});
+/* Desktop Interface */
+.desktop {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: #000;
+}
+
+#output_canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Removido o espelhamento para seguir exatamente o lado real dos seus braços */
+}
